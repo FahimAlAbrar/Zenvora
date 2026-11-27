@@ -1,6 +1,7 @@
 
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import HomeSection from "@/components/Home";
+import HomeSection from "@/components/HomeSection/Home";
 
 export default function Home() {
   return (
@@ -10,6 +11,8 @@ export default function Home() {
       <main className="min-h-screen">
         <HomeSection />
       </main>
+
+      <Footer />
     </>
   );
 }

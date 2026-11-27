@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Deals from "./Deals";
+import Trending from "./Trending";
 
 const slides = [
   {
@@ -30,32 +32,40 @@ const slides = [
     description: "Find the latest gadgets and technology at amazing prices.",
     button: "Explore deals",
   },
+  {
+    id: 4,
+    image:
+      "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
+    title: "Upgrade your technology",
+    description: "Find the latest gadgets and technology at amazing prices.",
+    button: "Explore deals",
+  },
 ];
 
 const products = [
   {
     name: "Laptops",
-    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
+    // image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
   },
   {
     name: "Computer parts",
-    image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500",
+    // image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500",
   },
   {
     name: "Smartphones",
-    image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500",
+    // image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500",
   },
   {
     name: "Desktop networking",
-    image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500",
+    // image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500",
   },
   {
     name: "Tablets and eBooks",
-    image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500",
+    // image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500",
   },
   {
     name: "Storage and hard drives",
-    image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500",
+    // image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500",
   },
 ];
 
@@ -152,6 +162,8 @@ export default function HomeSection() {
         </div>
       </div>
 
+
+
       {/* THE FUTURE IN YOUR HANDS */}
       <div className="w-full px-4 lg:px-[10.2%] pt-7 pb-8">
         <h2 className="text-xl font-bold text-gray-900 mb-4">
@@ -179,6 +191,63 @@ export default function HomeSection() {
           ))}
         </div>
       </div>
+
+
+      <div className="w-full px-4 pb-8 lg:px-[10.2%]">
+        <div className="flex min-h-40 flex-col justify-between gap-5 rounded-xl bg-gray-100 p-6 sm:flex-row sm:items-center sm:px-10 md:px-14">
+          <div>
+            <h2 className="text-2xl font-bold leading-tight text-gray-900 sm:text-3xl">
+              Shopping made easy
+            </h2>
+            <p className="mt-3 max-w-md text-sm text-gray-700 md:text-base">
+              Enjoy reliability, secure deliveries and hassle-free returns.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="self-end whitespace-nowrap rounded-full bg-[#1a2955] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gray-500 sm:self-auto"
+          >
+            Start now
+          </button>
+        </div>
+      </div> 
+
+      {/* PROMOTIONAL AD */}
+      <div className="w-full px-4 lg:px-[10.2%] pb-8">
+        <a
+          href="#"
+          className="group relative flex h-[260px] sm:h-[220px] md:h-[280px] lg:h-[350px] w-full overflow-hidden rounded-xl bg-[#dfeee8]"
+          aria-label="Shop the latest smart home technology"
+        >
+          <div className="relative z-10 flex w-full flex-col justify-center px-6 sm:w-[55%] sm:px-10 md:px-14">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#27705a]">
+              Smart living
+            </p>
+            <h2 className="max-w-md text-2xl font-bold leading-tight text-gray-900 sm:text-3xl md:text-4xl">
+              Make every room smarter
+            </h2>
+            <p className="mt-3 max-w-sm text-sm text-gray-700 md:text-base">
+              Bring convenience home with connected devices for work, comfort,
+              and everyday life.
+            </p>
+            <span className="mt-5 w-fit rounded-full bg-gray-900 px-6 py-2.5 text-xs font-semibold text-white transition-colors group-hover:bg-[#3665f3] sm:text-sm">
+              Shop smart devices
+            </span>
+          </div>
+
+          <img
+            src="https://images.unsplash.com/photo-1558002038-1055907df827?w=1200"
+            alt="Smart home devices"
+            className="absolute right-0 h-full w-full object-cover object-center sm:w-[50%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#dfeee8] via-[#dfeee8]/90 to-transparent sm:w-[62%]" />
+        </a>
+      </div>
+
+      <Deals/>
+      <Trending/>
+
+
     </section>
   );
 }
