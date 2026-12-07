@@ -2,6 +2,8 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { ChevronUp, MessageCircle } from "lucide-react";
 
 const footerSections = [
   {
@@ -88,16 +90,17 @@ const legalLinks = [
 function FooterColumn({ section }) {
   return (
     <div className="min-w-0">
-      <h3 className="mb-3 text-[12px] font-bold text-black">
+
+      <h3 className="mb-4 text-sm font-bold text-gray-900">
         {section.title}
       </h3>
 
-      <ul className="space-y-[9px]">
+      <ul className="space-y-3">
         {section.links.map((link) => (
           <li key={link}>
             <Link
               href="#"
-              className="text-[12px] leading-[18px] text-[#555] hover:underline"
+              className="text-xs leading-5 text-gray-600 transition hover:text-blue-700 hover:underline"
             >
               {link}
             </Link>
@@ -106,18 +109,20 @@ function FooterColumn({ section }) {
       </ul>
 
       {section.secondaryTitle && (
-        <div className="mt-7">
-          <h3 className="mb-3 text-[12px] font-bold text-black">
+        <div className="mt-8">
+
+          <h3 className="mb-4 text-sm font-bold text-gray-900">
             {section.secondaryTitle}
           </h3>
 
           {section.social ? (
-            <div className="space-y-2">
+            <div className="space-y-3">
+
               <Link
                 href="https://www.facebook.com/eBay"
-                className="flex items-center gap-1.5 text-[12px] text-[#555] hover:underline"
+                className="flex items-center gap-2 text-xs text-gray-600 hover:text-blue-700 hover:underline"
               >
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#777] text-[12px] font-bold text-white">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gray-500 font-bold text-white">
                   f
                 </span>
                 Facebook
@@ -125,21 +130,22 @@ function FooterColumn({ section }) {
 
               <Link
                 href="https://x.com/eBay"
-                className="flex items-center gap-1.5 text-[12px] text-[#555] hover:underline"
+                className="flex items-center gap-2 text-xs text-gray-600 hover:text-blue-700 hover:underline"
               >
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#777] text-[10px] font-bold text-white">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gray-500 text-[10px] font-bold text-white">
                   X
                 </span>
                 X (Twitter)
               </Link>
+
             </div>
           ) : (
-            <ul className="space-y-[9px]">
+            <ul className="space-y-3">
               {section.secondaryLinks?.map((link) => (
                 <li key={link}>
                   <Link
                     href="#"
-                    className="text-[12px] text-[#555] hover:underline"
+                    className="text-xs text-gray-600 hover:text-blue-700 hover:underline"
                   >
                     {link}
                   </Link>
@@ -151,37 +157,31 @@ function FooterColumn({ section }) {
       )}
 
       {section.thirdTitle && (
-        <div className="mt-7">
-          <h3 className="mb-4 text-[12px] font-bold text-black">
+        <div className="mt-8">
+
+          <h3 className="mb-4 text-sm font-bold text-gray-900">
             {section.thirdTitle}
           </h3>
 
-          <div className="relative">
+          <div className="relative w-full max-w-[220px]">
+
             <select
-              defaultValue="United States"
+              defaultValue="Bangladesh"
               aria-label="Select country"
-              className="h-10 w-[220px] max-w-full appearance-none rounded-lg border border-[#999] bg-white pl-14 pr-8 text-[14px] text-[#555] outline-none focus:border-black"
+              className="h-11 w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 pr-10 text-sm text-gray-700 outline-none transition focus:border-blue-600"
             >
+              <option>Bangladesh</option>
               <option>United States</option>
               <option>United Kingdom</option>
               <option>Canada</option>
               <option>Australia</option>
-              <option>Bangladesh</option>
             </select>
 
-            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg">
-              🇺🇸
-            </span>
+            <ChevronUp
+              size={15}
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 rotate-180 text-gray-500"
+            />
 
-            <svg
-              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
           </div>
         </div>
       )}
@@ -190,6 +190,8 @@ function FooterColumn({ section }) {
 }
 
 export default function Footer() {
+  const [showTop, setShowTop] = useState(true);
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -198,75 +200,79 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative w-full border-t border-[#ccc] bg-[#f7f7f7]">
-      <div className="mx-auto max-w-[1508px] px-6 pb-10 pt-12 sm:px-8 lg:px-0">
+    <footer className="relative w-full border-t border-gray-200 bg-[#f7f7f7]">
 
-        {/* Footer columns */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-10">
+      <div className="mx-auto w-full max-w-[1800px] px-5 pb-10 pt-12 sm:px-8 lg:px-[7%] xl:px-[8%]">
+
+        {/* FOOTER COLUMNS */}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-10">
+
           {footerSections.map((section) => (
             <FooterColumn
               key={section.title}
               section={section}
             />
           ))}
+
         </div>
 
-        {/* Copyright and legal links */}
-        <div className="mt-9 flex flex-wrap items-center gap-x-1 gap-y-1 text-[11px] leading-5 text-[#333]">
-          <span>
-            Copyright © 1995-2026 eBay Inc. All Rights Reserved.
-          </span>
+        {/* COPYRIGHT */}
+        <div className="mt-12 border-t border-gray-200 pt-6">
 
-          {legalLinks.map((link, index) => (
-            <span key={link} className="inline-flex items-center gap-1">
-              <Link
-                href="#"
-                className="text-[#0654ba] underline hover:text-[#003399]"
-              >
-                {link}
-              </Link>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-[11px] leading-5 text-gray-600">
 
-              {index === 7 && (
-                <span className="text-[#0654ba]">✓×</span>
-              )}
-
-              {index === 8 && (
-                <span className="text-[#0654ba]">ⓘ</span>
-              )}
-
-              {index !== legalLinks.length - 1 && (
-                <span>,</span>
-              )}
+            <span>
+              Copyright © 1995-2026 eBay Inc. All Rights Reserved.
             </span>
-          ))}
+
+            {legalLinks.map((link, index) => (
+              <span
+                key={link}
+                className="inline-flex items-center gap-2"
+              >
+                <Link
+                  href="#"
+                  className="text-[#0654ba] underline hover:text-blue-900"
+                >
+                  {link}
+                </Link>
+
+                {index === 7 && <span>✓×</span>}
+                {index === 8 && <span>ⓘ</span>}
+
+                {index !== legalLinks.length - 1 && (
+                  <span>,</span>
+                )}
+              </span>
+            ))}
+
+          </div>
+
         </div>
       </div>
 
-      {/* Floating action buttons */}
+      {/* FLOATING BUTTONS */}
       <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+
         <button
+          type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e5e5e5] bg-white text-black shadow-md transition hover:bg-gray-100"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-800 shadow-lg transition hover:-translate-y-1 hover:bg-gray-100"
         >
-          <svg
-            viewBox="0 0 24 24"
-            className="h-6 w-6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="m5 14 7-7 7 7" />
-          </svg>
+          <ChevronUp size={23} />
         </button>
 
         <button
+          type="button"
           aria-label="Help"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e5e5e5] bg-white text-[22px] text-[#333] shadow-md transition hover:bg-gray-100"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-800 shadow-lg transition hover:-translate-y-1 hover:bg-gray-100"
         >
-          ?
+          <MessageCircle size={21} />
         </button>
+
       </div>
+
     </footer>
   );
 }

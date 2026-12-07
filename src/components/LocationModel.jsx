@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X, ChevronDown } from "lucide-react";
 
 export default function LocationModal({
@@ -12,6 +12,11 @@ export default function LocationModal({
 }) {
   const [country, setCountry] = useState(initialCountry);
   const [zip, setZip] = useState(initialZip);
+
+  useEffect(() => {
+    setCountry(initialCountry);
+    setZip(initialZip);
+  }, [initialCountry, initialZip]);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -34,7 +39,6 @@ export default function LocationModal({
         onSubmit={handleSubmit}
         className="relative w-full max-w-[616px] rounded-2xl bg-white p-5 shadow-2xl sm:p-6"
       >
-        {/* Heading and Close Button */}
         <div className="flex items-start justify-between gap-3">
           <h2 className="pr-2 text-xl font-bold text-gray-900 sm:text-2xl">
             Are you shipping to {zip}?
@@ -44,22 +48,19 @@ export default function LocationModal({
             type="button"
             onClick={onClose}
             aria-label="Close popup"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-black text-black transition hover:bg-gray-100"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-black text-black hover:bg-gray-100"
           >
             <X size={22} />
           </button>
         </div>
 
-        {/* Description */}
         <p className="mt-4 text-sm leading-5 text-gray-800">
           Confirming helps us show products that can reach you,
           since some sellers only ship to certain areas.
         </p>
 
-        {/* Country and Zip Code */}
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_112px]">
 
-          {/* Country Dropdown */}
           <div className="relative rounded-lg border border-gray-400 px-4 py-1.5 focus-within:border-blue-600">
             <label
               htmlFor="location-country"
@@ -85,11 +86,10 @@ export default function LocationModal({
 
             <ChevronDown
               size={16}
-              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-700"
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2"
             />
           </div>
 
-          {/* Zip Code */}
           <div className="rounded-lg border border-gray-400 px-4 py-1.5 focus-within:border-blue-600">
             <label
               htmlFor="location-zipcode"
@@ -108,9 +108,9 @@ export default function LocationModal({
               required
             />
           </div>
+
         </div>
 
-        {/* Confirm Button */}
         <button
           type="submit"
           className="mt-6 w-full rounded-full bg-[#3665f3] py-3 text-sm font-bold text-white transition hover:bg-blue-700"
